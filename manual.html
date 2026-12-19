@@ -1,0 +1,1128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080b0e">
+<title>车声梦工厂 · 使用手册（PPT 版）</title>
+<meta name="description" content="车声梦工厂用户使用手册 PPT 版：16 页看懂建工程、扫频测量、四张分析图、延时/极性/PEQ/分频建议、DSP 预设对照、监听内录与报告导出。当前版本 v0.30.46。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff9417'/%3E%3Cpath d='M13 34c7-14 12-14 19 0s12 14 19 0' fill='none' stroke='%230a0d10' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#080b0e;
+    --bg-2:#0b1015;
+    --panel:#10161d;
+    --panel-2:#141c25;
+    --line:rgba(255,255,255,.085);
+    --line-strong:rgba(255,255,255,.16);
+    --text:#f3f6f9;
+    --muted:#91a0ae;
+    --dim:#647282;
+    --accent:#ff981c;
+    --accent-2:#ffbd63;
+    --accent-soft:rgba(255,152,28,.12);
+    --teal:#62e0c8;
+    --teal-soft:rgba(98,224,200,.11);
+    --blue:#66b8ff;
+    --violet:#b49cff;
+    --red:#ff776d;
+    --radius:18px;
+    --shadow:0 30px 80px rgba(0,0,0,.5);
+    --font:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:rgba(255,152,28,.28);color:#fff}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit}
+  svg{display:block;max-width:100%}
+  .icon{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- 顶部栏 ---------- */
+  .topbar{position:sticky;top:0;z-index:60;background:rgba(8,11,14,.86);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--line)}
+  .topbar-inner{max-width:1480px;margin:0 auto;padding:0 26px;height:64px;display:flex;align-items:center;gap:18px}
+  .brand{display:flex;align-items:center;gap:10px;flex:none}
+  .brand-mark{width:35px;height:35px;border-radius:11px;background:linear-gradient(145deg,#ffb23f,#ff8610);display:grid;place-items:center;box-shadow:0 8px 24px rgba(255,146,20,.26)}
+  .brand-mark svg{width:24px;height:24px}
+  .brand-text{display:flex;flex-direction:column;line-height:1.15}
+  .brand-text strong{font-size:16px;letter-spacing:.04em;font-weight:800}
+  .brand-text small{font-size:9.5px;color:var(--muted);letter-spacing:.17em;font-weight:600;margin-top:3px}
+  .top-divider{width:1px;height:22px;background:var(--line);margin:0 2px}
+  .top-title{font-size:13px;color:#b9c5d0;font-weight:600;letter-spacing:.03em}
+  .top-title span{color:var(--accent-2);font:600 11px/1 var(--mono);margin-left:7px;padding:4px 7px;border-radius:6px;background:var(--accent-soft);border:1px solid rgba(255,152,28,.18)}
+  .top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 15px;border-radius:10px;border:1px solid transparent;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap;transition:transform .2s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease,color .2s ease;background:none;color:var(--text)}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:linear-gradient(135deg,#ffae36,#ff8a0a);color:#1b1002;box-shadow:0 10px 26px rgba(255,145,20,.24)}
+  .btn-primary:hover{box-shadow:0 14px 32px rgba(255,145,20,.36)}
+  .btn-ghost{background:rgba(255,255,255,.035);border-color:var(--line-strong);color:#dfe7ee}
+  .btn-ghost:hover{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.28)}
+  .btn .icon{width:15px;height:15px}
+
+  /* ---------- 主体布局 ---------- */
+  .app{max-width:1480px;margin:0 auto;padding:22px 26px 42px;display:grid;grid-template-columns:232px minmax(0,1fr);gap:20px;align-items:start}
+  .sidebar{position:sticky;top:86px;max-height:calc(100vh - 108px);overflow:auto;background:linear-gradient(180deg,rgba(255,255,255,.036),rgba(255,255,255,.012));border:1px solid var(--line);border-radius:18px;padding:14px 10px 12px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.16) transparent}
+  .side-head{display:flex;align-items:center;justify-content:space-between;padding:2px 9px 10px;border-bottom:1px solid var(--line);margin-bottom:8px}
+  .side-head b{font-size:12px;letter-spacing:.12em;color:#c9d4de;font-weight:800}
+  .side-head span{font:600 10px/1 var(--mono);color:var(--dim)}
+  .side-group{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--dim);padding:11px 11px 4px}
+  .side-list{display:flex;flex-direction:column;gap:3px}
+  .side-btn{display:flex;align-items:flex-start;gap:8px;width:100%;text-align:left;background:none;border:0;color:var(--muted);padding:9px 10px;border-radius:10px;cursor:pointer;font-size:12.5px;line-height:1.45;transition:background .18s ease,color .18s ease}
+  .side-btn:hover{background:rgba(255,255,255,.045);color:var(--text)}
+  .side-btn.active{background:var(--accent-soft);color:#fff}
+  .side-num{font-family:var(--mono);font-size:10px;color:var(--accent-2);min-width:20px;padding-top:2px;opacity:.85}
+  .side-btn.active .side-num{color:var(--accent)}
+  .viewer{min-width:0}
+  .viewer-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:2px 2px 12px}
+  .viewer-top h1{margin:0;font-size:15px;font-weight:700;letter-spacing:.01em;color:#dce6ee}
+  .viewer-top .hint{font-size:11.5px;color:var(--dim);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .viewer-top kbd{font:600 10px/1 var(--mono);color:#a9b7c4;border:1px solid var(--line-strong);background:rgba(255,255,255,.035);border-radius:5px;padding:3px 5px}
+  .stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line-strong);background:#05080b;box-shadow:var(--shadow)}
+  .slide-canvas{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:top left}
+  .controls{display:flex;align-items:center;gap:12px;margin-top:14px}
+  .ctrl-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line-strong);background:rgba(255,255,255,.035);color:#e7eef4;display:grid;place-items:center;cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+  .ctrl-btn:hover:not(:disabled){background:rgba(255,255,255,.085);border-color:rgba(255,255,255,.28);transform:translateY(-2px)}
+  .ctrl-btn:disabled{opacity:.3;cursor:default}
+  .ctrl-btn .icon{width:18px;height:18px}
+  .progress-wrap{flex:1;min-width:0}
+  .progress-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;font-size:11.5px;color:var(--dim)}
+  .progress-meta b{color:var(--accent-2);font:700 12px/1 var(--mono);letter-spacing:.04em}
+  .progress-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.075);overflow:hidden}
+  .progress-bar i{display:block;height:100%;width:6.25%;border-radius:99px;background:linear-gradient(90deg,#ff8a0a,#ffbd63);transition:width .25s ease}
+  .mobile-tip{display:none;margin-top:10px;font-size:11.5px;color:var(--dim);text-align:center}
+
+  /* ---------- 幻灯片基础 ---------- */
+  .slide{position:absolute;inset:0;width:1280px;height:720px;display:none;flex-direction:column;overflow:hidden;padding:42px 58px 34px;background:radial-gradient(920px 460px at 88% -12%,rgba(255,152,28,.14),transparent 66%),radial-gradient(720px 440px at -2% 104%,rgba(98,224,200,.075),transparent 70%),linear-gradient(155deg,#0c1218 0%,#080b0e 58%,#0a1015 100%);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .slide.active{display:flex}
+  .slide::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.026) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.026) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,.22));mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,.22));pointer-events:none}
+  .slide::after{content:"";position:absolute;right:-160px;top:-160px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(255,152,28,.12),transparent 68%);pointer-events:none}
+  .slide-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .slide-brand{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:.11em;color:#95a4b2}
+  .slide-brand i{width:20px;height:20px;border-radius:6px;background:linear-gradient(145deg,#ffb23f,#ff8610);display:grid;place-items:center;flex:none}
+  .slide-brand i svg{width:14px;height:14px}
+  .slide-num{font:700 11px/1 var(--mono);letter-spacing:.09em;color:var(--dim)}
+  .slide-kicker{position:relative;z-index:2;margin-top:23px;font-size:11.5px;letter-spacing:.16em;font-weight:800;color:var(--accent);text-transform:uppercase;display:flex;align-items:center;gap:9px}
+  .slide-kicker::before{content:"";width:18px;height:1px;background:var(--accent)}
+  .slide-title{position:relative;z-index:2;margin:9px 0 0;font-size:42px;line-height:1.15;letter-spacing:-.025em;font-weight:850;color:#f4f8fb}
+  .slide-title em{font-style:normal;color:var(--accent)}
+  .slide-desc{position:relative;z-index:2;margin:10px 0 0;color:var(--muted);font-size:16px;line-height:1.6;max-width:1010px}
+  .slide-body{position:relative;z-index:2;flex:1;min-height:0;margin-top:22px}
+  .slide-foot{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;color:var(--dim);font-size:11.5px;letter-spacing:.02em}
+  .slide-foot b{color:#a8b6c3;font-weight:600}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;line-height:1;padding:6px 9px;border-radius:99px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.025);color:#a8b6c3}
+  .chip.o{color:var(--accent-2);border-color:rgba(255,152,28,.22);background:var(--accent-soft)}
+  .chip.t{color:var(--teal);border-color:rgba(98,224,200,.2);background:var(--teal-soft)}
+  .chip.b{color:var(--blue);border-color:rgba(102,184,255,.2);background:rgba(102,184,255,.09)}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px}
+  .card{border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.043),rgba(255,255,255,.013));padding:19px 20px;position:relative;overflow:hidden}
+  .card h3{margin:0;font-size:18px;line-height:1.3;letter-spacing:-.01em;font-weight:750;color:#eff5fa}
+  .card p{margin:7px 0 0;font-size:13px;line-height:1.65;color:var(--muted)}
+  .card p b{color:#d5e0e9;font-weight:600}
+  .num-badge{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--accent-soft);border:1px solid rgba(255,152,28,.2);color:var(--accent-2);font:800 11px/1 var(--mono)}
+  .note-strip{display:flex;align-items:center;gap:10px;padding:11px 15px;border-radius:12px;border:1px solid rgba(98,224,200,.17);background:rgba(98,224,200,.055);color:#b9dcd5;font-size:12.5px;line-height:1.55}
+  .note-strip .icon{width:15px;height:15px;color:var(--teal)}
+  .note-strip b{color:#e7fbf6;font-weight:650}
+
+  /* ---------- 封面 ---------- */
+  .cover{padding:44px 62px 34px}
+  .cover .slide-top{margin-bottom:0}
+  .cover-main{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:1.24fr .76fr;gap:44px;align-items:center;min-height:0}
+  .cover-eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--accent-2);text-transform:uppercase}
+  .cover-eyebrow::before{content:"";width:24px;height:1px;background:var(--accent)}
+  .cover h1{margin:17px 0 0;font-size:86px;line-height:1.02;letter-spacing:-.05em;font-weight:900;color:#f7fafc}
+  .cover h1 span{color:var(--accent)}
+  .cover-sub{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:17px}
+  .cover-sub strong{font-size:26px;font-weight:750;letter-spacing:.02em;color:#e8f0f6}
+  .cover-sub em{font:700 12px/1 var(--mono);font-style:normal;color:var(--accent-2);padding:7px 10px;border-radius:8px;background:var(--accent-soft);border:1px solid rgba(255,152,28,.22)}
+  .cover-desc{margin:19px 0 0;max-width:620px;color:#b2bfcb;font-size:18px;line-height:1.75}
+  .cover-desc strong{color:#f2f7fb;font-weight:650}
+  .cover-pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+  .cover-pills .chip{font-size:12px;padding:8px 11px}
+  .cover-panel{position:relative;border-radius:22px;border:1px solid rgba(255,255,255,.15);background:linear-gradient(165deg,rgba(22,31,41,.92),rgba(9,14,19,.94));box-shadow:0 28px 70px rgba(0,0,0,.48);padding:22px 22px 20px;overflow:hidden;transform:rotate(1.2deg)}
+  .cover-panel::before{content:"";position:absolute;right:-60px;top:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(255,152,28,.22),transparent 68%)}
+  .panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;position:relative;z-index:1}
+  .panel-head span{font-size:11px;color:#7e8e9d;letter-spacing:.1em;font-weight:650}
+  .panel-head b{font:700 10px/1 var(--mono);color:var(--accent-2);padding:4px 7px;border-radius:6px;background:var(--accent-soft);border:1px solid rgba(255,152,28,.18)}
+  .cover-metric{display:flex;align-items:flex-end;gap:10px;position:relative;z-index:1}
+  .cover-metric strong{font-size:93px;line-height:.9;letter-spacing:-.06em;font-weight:900;color:#fff}
+  .cover-metric span{padding-bottom:8px;color:#a5b4c2;font-size:15px;line-height:1.45}
+  .cover-metric span b{display:block;color:var(--accent);font-weight:700}
+  .panel-wave{margin-top:16px;border-radius:12px;background:#080d12;border:1px solid var(--line);padding:10px 10px 7px;position:relative;z-index:1}
+  .panel-wave svg{width:100%;height:110px}
+  .panel-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;position:relative;z-index:1}
+  .panel-stat{padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.026)}
+  .panel-stat b{display:block;font-size:17px;line-height:1.1;color:#f2f7fb;font-weight:800}
+  .panel-stat span{display:block;font-size:10px;color:#738291;margin-top:4px}
+  .cover-foot{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--dim);font-size:11.5px}
+  .cover-foot b{color:#9baab8;font-weight:600}
+
+  /* ---------- 第 2 页：5 步 ---------- */
+  .steps5{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}
+  .step-card{position:relative;padding:20px 16px 18px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(165deg,rgba(255,255,255,.045),rgba(255,255,255,.012));min-height:250px}
+  .step-card:not(:last-child)::after{content:"";position:absolute;right:-13px;top:34px;width:13px;height:1px;background:var(--line-strong)}
+  .step-card .num-badge{margin-bottom:28px}
+  .step-card h3{margin:0 0 8px;font-size:18px}
+  .step-card p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.65}
+  .step-card b{color:#d3dfe8;font-weight:600}
+  .fact-row{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:19px}
+  .fact{padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.025);display:flex;align-items:baseline;gap:12px}
+  .fact b{font-size:28px;line-height:1;letter-spacing:-.03em;font-weight:850;color:var(--accent-2)}
+  .fact span{font-size:13px;color:#aab8c5}
+
+  /* ---------- 第 3 页：定位 ---------- */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;min-height:0}
+  .compare-left{display:flex;flex-direction:column;gap:12px}
+  .quote-card{padding:20px 22px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.042),rgba(255,255,255,.012))}
+  .quote-card .label{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.09em;color:var(--dim);margin-bottom:11px}
+  .quote-card .label i{width:6px;height:6px;border-radius:50%;background:var(--red)}
+  .quote-card.good .label i{background:var(--teal)}
+  .quote-card p{margin:0;color:#b6c3ce;font-size:14.5px;line-height:1.7}
+  .quote-card p strong{color:#eff5fa;font-weight:650}
+  .value-stack{display:flex;flex-direction:column;gap:11px}
+  .value-line{display:flex;gap:13px;align-items:flex-start;padding:15px 17px;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.024)}
+  .value-line .num-badge{flex:none;margin-top:1px}
+  .value-line h3{margin:0 0 4px;font-size:16px}
+  .value-line p{margin:0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+
+  /* ---------- 第 4 页：闭环 ---------- */
+  .pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .pipe-card{position:relative;min-height:245px;padding:19px 16px 17px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(165deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}
+  .pipe-card:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:42px;width:12px;text-align:center;color:var(--accent);font-size:14px;font-weight:700}
+  .pipe-card .num-badge{margin-bottom:24px}
+  .pipe-card h3{margin:0 0 7px;font-size:17px}
+  .pipe-card p{margin:0;font-size:12px;line-height:1.65;color:var(--muted)}
+  .pipe-card b{color:#d4e0e9;font-weight:600}
+  .loop-banner{margin-top:19px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;border-radius:14px;border:1px solid rgba(255,152,28,.2);background:rgba(255,152,28,.055)}
+  .loop-banner p{margin:0;font-size:13.5px;color:#d4e0e9}
+  .loop-banner b{color:var(--accent-2)}
+  .loop-banner span{font-size:12px;color:#8796a4;white-space:nowrap}
+
+  /* ---------- 第 5 页：建工程 ---------- */
+  .split{display:grid;grid-template-columns:.92fr 1.08fr;gap:22px;align-items:start}
+  .spec-list{display:flex;flex-direction:column;gap:11px}
+  .spec-item{display:flex;gap:13px;padding:15px 17px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.024)}
+  .spec-item .mark{width:28px;height:28px;border-radius:9px;background:var(--accent-soft);border:1px solid rgba(255,152,28,.2);color:var(--accent-2);display:grid;place-items:center;flex:none;font:800 11px/1 var(--mono)}
+  .spec-item h3{margin:1px 0 4px;font-size:15px}
+  .spec-item p{margin:0;font-size:12.5px;line-height:1.62;color:var(--muted)}
+  .spec-item p b{color:#d6e1ea;font-weight:600}
+  .ui-card{border-radius:18px;border:1px solid rgba(255,255,255,.13);background:linear-gradient(180deg,#111820,#0b1117);box-shadow:0 22px 55px rgba(0,0,0,.38);overflow:hidden}
+  .ui-bar{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.025)}
+  .ui-bar .dots{display:flex;gap:5px}
+  .ui-bar .dots i{width:7px;height:7px;border-radius:50%;background:#394552}
+  .ui-bar .dots i:first-child{background:#5d6a79}
+  .ui-bar b{font-size:10px;color:#8b9aaa;letter-spacing:.08em;font-weight:600}
+  .ui-bar em{font-style:normal;font:600 10px/1 var(--mono);color:var(--accent-2);background:var(--accent-soft);padding:4px 7px;border-radius:5px}
+  .ui-card-inner{padding:17px 18px 18px}
+  .ui-label{font-size:10.5px;color:var(--dim);letter-spacing:.08em;font-weight:700;text-transform:uppercase;margin-bottom:8px}
+  .ui-field{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.025);margin-bottom:12px}
+  .ui-field strong{font-size:13px;font-weight:650;color:#edf4f9}
+  .ui-field span{font:600 10px/1 var(--mono);color:#9fb0bf}
+  .channel-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .channel-pills span{font:600 10.5px/1 var(--mono);padding:6px 8px;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:#8292a1}
+  .channel-pills span.on{color:#1b1002;background:linear-gradient(135deg,#ffae36,#ff8a0a);border-color:transparent;font-weight:800}
+  .ui-channel-list{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .ui-ch{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:8px;background:rgba(255,255,255,.024);border:1px solid rgba(255,255,255,.055);font-size:11px;color:#bac7d3}
+  .ui-ch i{width:5px;height:5px;border-radius:50%;background:var(--teal);flex:none}
+  .ui-ch:nth-child(2n) i{background:var(--accent)}
+  .ui-ch:nth-child(3n) i{background:var(--blue)}
+
+  /* ---------- 第 6 页：测量 ---------- */
+  .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .mode-card{padding:18px 18px 16px;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+  .mode-card .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+  .mode-card h3{margin:0;font-size:17px}
+  .mode-card p{margin:0;font-size:12.5px;line-height:1.65;color:var(--muted)}
+  .mode-card p b{color:#d7e2eb;font-weight:600}
+  .mode-card .mini-list{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:5px}
+  .mode-card .mini-list li{font-size:12px;color:#9dacba;display:flex;gap:7px;align-items:flex-start}
+  .mode-card .mini-list li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--accent);margin-top:7px;flex:none}
+  .progress-ui{padding:17px 18px 16px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012))}
+  .progress-ui-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .progress-ui-head b{font-size:13px;color:#e5edf4}
+  .progress-ui-head span{font:600 11px/1 var(--mono);color:var(--accent-2)}
+  .prog-row{display:grid;grid-template-columns:85px 1fr 68px;gap:10px;align-items:center;padding:6px 0;font-size:11px;color:#9baab8}
+  .prog-row .bar{height:4px;border-radius:99px;background:rgba(255,255,255,.075);overflow:hidden}
+  .prog-row .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,rgba(255,152,28,.55),var(--accent))}
+  .prog-row.done .bar i{background:linear-gradient(90deg,rgba(98,224,200,.45),var(--teal))}
+  .prog-row.weak .bar i{width:22% !important;background:var(--red)}
+  .prog-row em{font-style:normal;font:600 10px/1 var(--mono);text-align:right;color:#728291}
+  .prog-row.done em{color:var(--teal)}
+  .prog-row.weak em{color:var(--red)}
+  .measure-bottom{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+
+  /* ---------- 第 7 页：四张图 ---------- */
+  .chart-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;height:100%}
+  .chart-slide{padding:16px 15px 14px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(165deg,rgba(255,255,255,.042),rgba(255,255,255,.012));display:flex;flex-direction:column;min-height:0}
+  .chart-box{height:175px;border-radius:12px;border:1px solid var(--line);background:#080d12;padding:8px 7px 5px;margin-bottom:13px;overflow:hidden}
+  .chart-box svg{width:100%;height:100%}
+  .chart-slide h3{margin:0 0 5px;font-size:18px}
+  .chart-slide p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.62}
+  .chart-slide .k{font:700 10px/1 var(--mono);letter-spacing:.09em;color:var(--accent);margin-bottom:5px}
+  .chart-slide.t .k{color:var(--teal)}
+  .chart-slide.b .k{color:var(--blue)}
+  .chart-slide.v .k{color:var(--violet)}
+
+  /* ---------- 第 8 页：建议 ---------- */
+  .advice-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+  .advice-card{padding:16px 17px 15px;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+  .advice-card .head{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+  .advice-card .tag-dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .advice-card:nth-child(2) .tag-dot{background:var(--teal)}
+  .advice-card:nth-child(3) .tag-dot{background:var(--blue)}
+  .advice-card:nth-child(4) .tag-dot{background:var(--violet)}
+  .advice-card h3{margin:0;font-size:16px}
+  .advice-card p{margin:0;font-size:12px;line-height:1.62;color:var(--muted)}
+  .advice-card p b{color:#d7e2eb;font-weight:600}
+  .code-card{border-radius:16px;border:1px solid rgba(255,255,255,.13);background:#080d12;overflow:hidden;box-shadow:0 18px 45px rgba(0,0,0,.28)}
+  .code-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.025);font:600 10.5px/1 var(--mono);color:#8d9dad;letter-spacing:.04em}
+  .code-head em{font-style:normal;color:var(--accent-2)}
+  .code-body{padding:13px 15px 14px;font:11.5px/1.8 var(--mono);color:#b8c6d2;white-space:pre;overflow:hidden}
+  .code-body .o{color:var(--accent-2)}
+  .code-body .t{color:var(--teal)}
+  .code-body .d{color:#758493}
+  .code-actions{display:flex;gap:8px;padding:10px 14px 13px;border-top:1px solid var(--line)}
+  .code-actions span{font-size:10.5px;color:#a9b8c5;border:1px solid var(--line-strong);border-radius:8px;padding:6px 9px;background:rgba(255,255,255,.025)}
+
+  /* ---------- 第 9 页：预设对照 ---------- */
+  .format-list{display:flex;flex-direction:column;gap:11px}
+  .format-item{display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+  .format-item b{font:700 11px/1 var(--mono);color:var(--accent-2);min-width:62px}
+  .format-item span{font-size:12.5px;color:#aebdc9}
+  .compare-card{border-radius:16px;border:1px solid var(--line);background:#080d12;overflow:hidden}
+  .compare-head,.compare-row{display:grid;grid-template-columns:1.2fr .8fr .8fr .62fr;gap:8px;padding:11px 14px;align-items:center}
+  .compare-head{font-size:10.5px;color:#728291;background:rgba(255,255,255,.03);border-bottom:1px solid var(--line)}
+  .compare-row{border-bottom:1px solid rgba(255,255,255,.05);font-size:12px;color:#aab8c5}
+  .compare-row:last-child{border-bottom:0}
+  .compare-row .n{color:#e0e9f0}
+  .compare-row .m{font-family:var(--mono);font-size:11.5px;color:#d9e4ed}
+  .compare-row .up{text-align:right;font-family:var(--mono);font-size:11.5px;color:var(--accent-2)}
+
+  /* ---------- 第 10 页：监听与内录 ---------- */
+  .meter-card{padding:17px 18px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+  .meter-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .meter-head b{font-size:15px;color:#e7eff5}
+  .meter-head span{font:600 10px/1 var(--mono);color:var(--accent-2)}
+  .meter-bars{display:flex;align-items:flex-end;gap:6px;height:130px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#080d12}
+  .meter-bars i{display:block;flex:1;height:var(--h);border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,var(--accent-2),rgba(255,152,28,.25));opacity:.95}
+  .meter-bars i:nth-child(3n){background:linear-gradient(180deg,var(--teal),rgba(98,224,200,.22))}
+  .meter-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .ab-card{padding:14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+  .ab-card.b{border-color:rgba(98,224,200,.2);background:rgba(98,224,200,.045)}
+  .ab-card .ab-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px;font-size:12px;color:#aab9c6;font-weight:650}
+  .ab-card .ab-label em{font-style:normal;font:700 10px/1 var(--mono);padding:4px 6px;border-radius:5px;background:rgba(255,255,255,.06);color:#aab9c6}
+  .ab-card.b .ab-label em{color:var(--teal);background:var(--teal-soft)}
+  .ab-wave{height:92px;border-radius:10px;border:1px solid var(--line);background:#080d12;padding:8px}
+  .ab-wave svg{width:100%;height:100%}
+
+  /* ---------- 第 11 页：报告 ---------- */
+  .report-mock{border-radius:16px;border:1px solid rgba(255,255,255,.13);background:#080d12;overflow:hidden;box-shadow:0 20px 48px rgba(0,0,0,.3)}
+  .report-head{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.025)}
+  .report-head b{font-size:12px;color:#e2ebf2}
+  .report-head span{font:600 10px/1 var(--mono);color:var(--accent-2)}
+  .report-body{padding:15px 16px 16px}
+  .report-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:11px}
+  .report-kpi{padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.024)}
+  .report-kpi small{display:block;font-size:9px;color:#6e7d8c}
+  .report-kpi b{display:block;font:700 14px/1.2 var(--mono);color:#ecf3f8;margin-top:3px}
+  .report-chart{border-radius:10px;border:1px solid var(--line);background:#060a0e;padding:8px 8px 5px}
+  .report-chart svg{width:100%;height:145px}
+  .export-list{display:flex;flex-direction:column;gap:10px}
+  .export-line{display:flex;align-items:center;gap:13px;padding:15px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+  .export-ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);border:1px solid rgba(255,152,28,.18);color:var(--accent-2);flex:none;font:800 10px/1 var(--mono)}
+  .export-line:nth-child(2) .export-ico{background:var(--teal-soft);color:var(--teal);border-color:rgba(98,224,200,.18)}
+  .export-line:nth-child(3) .export-ico{background:rgba(102,184,255,.1);color:var(--blue);border-color:rgba(102,184,255,.18)}
+  .export-line h3{margin:0;font-size:15px}
+  .export-line p{margin:3px 0 0;font-size:12px;color:var(--muted);line-height:1.55}
+
+  /* ---------- 第 12 页：边界 ---------- */
+  .three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .boundary-card{padding:18px 18px 17px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.025);display:flex;flex-direction:column}
+  .boundary-card .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
+  .boundary-card h3{margin:0;font-size:17px}
+  .boundary-card p{margin:9px 0 0;font-size:12.5px;line-height:1.65;color:var(--muted)}
+  .boundary-card p b{color:#d8e3ec;font-weight:600}
+  .boundary-card .mini-ul{list-style:none;margin:11px 0 0;padding:0;display:grid;gap:6px}
+  .boundary-card .mini-ul li{font-size:11.5px;color:#9eacba;display:flex;gap:7px;line-height:1.5}
+  .boundary-card .mini-ul li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--accent);margin-top:7px;flex:none}
+
+  /* ---------- 第 13 页：典型场景 ---------- */
+  .scene-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .scene-card{padding:19px 18px 17px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(165deg,rgba(255,255,255,.042),rgba(255,255,255,.012));display:flex;flex-direction:column;min-height:310px}
+  .scene-symptom{font-size:12.5px;font-weight:750;color:var(--accent-2);letter-spacing:.02em}
+  .scene-card h3{margin:9px 0 10px;font-size:23px;line-height:1.25;letter-spacing:-.02em;color:#f0f6fb}
+  .scene-arrow{font:700 16px/1 var(--mono);color:var(--teal);margin-bottom:10px}
+  .scene-card p{margin:0;font-size:12.5px;line-height:1.68;color:var(--muted)}
+  .scene-card p b{color:#dbe5ed;font-weight:600}
+  .scene-card .chips{margin-top:auto;padding-top:15px;display:flex;flex-wrap:wrap;gap:6px}
+
+  /* ---------- 第 14 页：清单 ---------- */
+  .check-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+  .check-item{display:flex;gap:11px;align-items:flex-start;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.024)}
+  .check-item .box{width:18px;height:18px;border-radius:6px;border:1px solid rgba(255,152,28,.45);background:rgba(255,152,28,.08);flex:none;margin-top:2px;display:grid;place-items:center;color:var(--accent-2);font-size:12px;line-height:1}
+  .check-item p{margin:0;font-size:12.5px;line-height:1.55;color:#b7c5d1}
+  .check-item p b{color:#eef5fa;font-weight:650}
+  .check-side{padding:22px 21px;border-radius:18px;border:1px solid rgba(255,152,28,.19);background:linear-gradient(160deg,rgba(255,152,28,.09),rgba(255,255,255,.022));display:flex;flex-direction:column;justify-content:space-between}
+  .check-side .big{font-size:72px;line-height:.95;letter-spacing:-.06em;font-weight:900;color:var(--accent-2)}
+  .check-side .big small{font-size:22px;letter-spacing:0;font-weight:700;margin-left:4px;color:#e6d2b6}
+  .check-side h3{margin:12px 0 6px;font-size:21px;line-height:1.3;letter-spacing:-.015em}
+  .check-side p{margin:0;font-size:12.5px;line-height:1.68;color:#b8c5d1}
+  .check-side .mini-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:16px;font-size:11px;color:#ab8f6d}
+  .check-side .mini-flow b{color:var(--accent-2);font-weight:650}
+  .check-side .mini-flow i{font-style:normal;color:#7e6d59}
+
+  /* ---------- 第 15 页：FAQ ---------- */
+  .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+  .faq-card{padding:15px 17px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+  .faq-card h3{margin:0 0 5px;font-size:14.5px;line-height:1.4;color:#edf4f9}
+  .faq-card h3::before{content:"Q";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--accent-soft);color:var(--accent-2);font:800 10px/1 var(--mono);margin-right:7px;vertical-align:1px}
+  .faq-card p{margin:0;font-size:12.5px;line-height:1.62;color:var(--muted)}
+  .faq-card p b{color:#d6e1ea;font-weight:600}
+
+  /* ---------- 第 16 页：结尾 ---------- */
+  .ending{align-items:center;text-align:center;justify-content:center;padding:58px 80px}
+  .ending .slide-top{position:absolute;left:58px;right:58px;top:42px;width:auto}
+  .ending-kicker{font-size:12px;letter-spacing:.18em;font-weight:800;color:var(--accent);text-transform:uppercase}
+  .ending h2{margin:18px 0 0;font-size:82px;line-height:1.08;letter-spacing:-.05em;font-weight:900;color:#f7fafc}
+  .ending h2 span{color:var(--accent)}
+  .ending-desc{margin:20px auto 0;max-width:840px;color:#b3c1cd;font-size:18px;line-height:1.75}
+  .ending-stats{display:flex;justify-content:center;gap:14px;margin-top:32px;flex-wrap:wrap}
+  .ending-stat{padding:11px 19px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.026);font-size:13px;color:#b7c5d1}
+  .ending-stat b{color:var(--accent-2);font-weight:750}
+  .ending-box{margin-top:30px;padding:18px 25px;border-radius:16px;border:1px solid rgba(255,152,28,.2);background:linear-gradient(155deg,rgba(255,152,28,.09),rgba(255,255,255,.02));max-width:900px}
+  .ending-box p{margin:0;font-size:14px;line-height:1.7;color:#d6e0e9}
+  .ending-box b{color:var(--accent-2);font-weight:700}
+  .ending-box small{display:block;margin-top:5px;font-size:12px;color:#8e9dab}
+  .ending .slide-foot{position:absolute;left:58px;right:58px;bottom:32px;width:auto}
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:1100px){
+    .app{grid-template-columns:1fr;padding:18px 18px 32px}
+    .sidebar{position:static;max-height:none;display:flex;align-items:center;gap:6px;overflow-x:auto;padding:9px 10px;border-radius:14px}
+    .side-head{display:none}
+    .side-group{display:none}
+    .side-list{flex-direction:row;gap:5px}
+    .side-btn{width:auto;white-space:nowrap;align-items:center;padding:8px 11px;font-size:12px}
+    .side-num{padding-top:0}
+    .topbar-inner{padding:0 18px}
+    .top-title,.top-divider{display:none}
+  }
+  @media (max-width:720px){
+    .topbar-inner{height:58px;padding:0 14px;gap:10px}
+    .brand-text small{display:none}
+    .brand-text strong{font-size:14px}
+    .top-actions{gap:6px}
+    .top-actions .btn{padding:0 10px;font-size:12px;min-height:36px}
+    .top-actions .btn .txt-long,.top-actions .btn .txt-opt{display:none}
+    .app{padding:12px 12px 26px;gap:12px}
+    .viewer-top{flex-direction:column;align-items:flex-start;gap:6px}
+    .viewer-top .hint{display:none}
+    .stage{border-radius:14px}
+    .controls{gap:8px;margin-top:10px}
+    .ctrl-btn{width:38px;height:38px;border-radius:10px}
+    .mobile-tip{display:block}
+    .progress-meta{font-size:10.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition-duration:.001ms !important;animation-duration:.001ms !important}
+  }
+
+  /* ---------- 全屏演示 ---------- */
+  body.is-fullscreen{overflow:hidden}
+  body.is-fullscreen .topbar{display:none}
+  body.is-fullscreen .app{max-width:none;height:100vh;padding:14px 18px;grid-template-columns:1fr;align-content:center}
+  body.is-fullscreen .sidebar{display:none}
+  body.is-fullscreen .viewer{max-width:min(1440px,calc((100vh - 106px) * 16 / 9));margin:0 auto;width:100%}
+  body.is-fullscreen .viewer-top{display:none}
+  body.is-fullscreen .stage{border-radius:14px}
+  body.is-fullscreen .controls{margin-top:10px}
+
+  /* ---------- 打印 / 导出 PDF：一页一张幻灯片 ---------- */
+  @page{size:13.333in 7.5in;margin:0}
+  @media print{
+    html,body{width:1280px !important;height:auto !important;background:#080b0e !important;overflow:visible !important;-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+    .topbar,.sidebar,.viewer-top,.controls,.mobile-tip{display:none !important}
+    .app{display:block !important;max-width:none !important;padding:0 !important;margin:0 !important}
+    .viewer{width:1280px !important;max-width:none !important;margin:0 !important}
+    .stage{width:1280px !important;height:auto !important;aspect-ratio:auto !important;border:0 !important;border-radius:0 !important;overflow:visible !important;box-shadow:none !important;background:#080b0e !important}
+    .slide-canvas{position:static !important;width:1280px !important;height:auto !important;transform:none !important}
+    .slide{display:block !important;position:relative !important;inset:auto !important;width:1280px !important;height:720px !important;page-break-after:always;break-after:page;page-break-inside:avoid;break-inside:avoid}
+    .slide:last-child{page-break-after:auto;break-after:auto}
+    .slide.active{display:block !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" aria-label="返回车声梦工厂官网">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 13c2.8-5.4 4.7-5.4 7.6 0s4.8 5.4 7.6 0 3.1-3 3.1-3" stroke="#1a0f02" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text"><strong>车声梦工厂</strong><small>CSMF · 车载声学</small></span>
+    </a>
+    <span class="top-divider" aria-hidden="true"></span>
+    <span class="top-title">使用手册 · PPT 版<span>v0.30.46</span></span>
+    <div class="top-actions">
+      <a class="btn btn-ghost" href="index.html">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span class="txt-opt">返回官网</span>
+      </a>
+      <button class="btn btn-ghost" type="button" id="fullscreenBtn">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M8 21H3v-5m13 5h5v-5"/></svg><span class="txt-opt">全屏演示</span>
+      </button>
+      <a class="btn btn-primary" href="media/csmf-manual-v0.30.46.pdf" download>
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg><span>下载<span class="txt-long"> PDF</span></span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="app" id="app">
+  <aside class="sidebar" aria-label="手册目录">
+    <div class="side-head"><b>目录</b><span>16 页</span></div>
+    <div id="sideList" class="side-list"></div>
+  </aside>
+
+  <section class="viewer" aria-label="使用手册幻灯片">
+    <div class="viewer-top">
+      <h1>车声梦工厂 · 用户使用手册</h1>
+      <div class="hint"><kbd>←</kbd><kbd>→</kbd><span>翻页</span><kbd>Home</kbd><span>回到封面</span></div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="slide-canvas" id="slideCanvas">
+
+        <!-- ===== 01 封面 ===== -->
+        <article class="slide cover active" data-group="了解它" data-title="封面 · 先测清，再调准" data-short="封面">
+          <div class="slide-top">
+            <span class="slide-brand"><i><svg viewBox="0 0 24 24" fill="none"><path d="M4 13c2.8-5.4 4.7-5.4 7.6 0s4.8 5.4 7.6 0 3.1-3 3.1-3" stroke="#1a0f02" stroke-width="2.4" stroke-linecap="round"/></svg></i>CSMF · CAR SOUND LAB</span>
+            <span class="slide-num">01 / 16 · USER MANUAL</span>
+          </div>
+          <div class="cover-main">
+            <div>
+              <div class="cover-eyebrow">车载声场测绘 · 调音参考工具</div>
+              <h1>车声<span>梦工厂</span></h1>
+              <div class="cover-sub"><strong>用户使用手册</strong><em>v0.30.46</em></div>
+              <p class="cover-desc"><strong>先测清，再调准。</strong><br>把车里看不见的声场，变成看得见的曲线和参数。</p>
+              <div class="cover-pills">
+                <span class="chip o">4–64 路逐喇叭扫频</span>
+                <span class="chip t">四张分析图</span>
+                <span class="chip">只测不写 DSP</span>
+                <span class="chip b">Windows / Android</span>
+              </div>
+            </div>
+            <div class="cover-panel" aria-hidden="true">
+              <div class="panel-head"><span>CSMF · 声场测绘</span><b>v0.30.46</b></div>
+              <div class="cover-metric">
+                <strong>64</strong><span><b>路</b>最高逐喇叭<br>扫频测量</span>
+              </div>
+              <div class="panel-wave">
+                <svg viewBox="0 0 420 110" fill="none">
+                  <defs>
+                    <linearGradient id="coverFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff981c" stop-opacity=".25"/><stop offset="1" stop-color="#ff981c" stop-opacity="0"/></linearGradient>
+                    <linearGradient id="coverLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff7d0a"/><stop offset=".55" stop-color="#ffb03c"/><stop offset="1" stop-color="#ffd18d"/></linearGradient>
+                  </defs>
+                  <g stroke="rgba(255,255,255,.08)" stroke-width="1"><path d="M0 22H420M0 55H420M0 88H420M70 0V110M140 0V110M210 0V110M280 0V110M350 0V110"/></g>
+                  <path d="M0 65 C30 64 48 56 72 52 C100 47 115 62 140 64 C168 66 178 38 204 35 C228 32 241 68 265 67 C288 66 301 46 326 48 C348 50 365 75 390 66 C402 62 412 50 420 46 L420 110 L0 110Z" fill="url(#coverFill)"/>
+                  <path d="M0 65 C30 64 48 56 72 52 C100 47 115 62 140 64 C168 66 178 38 204 35 C228 32 241 68 265 67 C288 66 301 46 326 48 C348 50 365 75 390 66 C402 62 412 50 420 46" stroke="url(#coverLine)" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="204" cy="35" r="4" fill="#0b1015" stroke="#ffbd63" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="panel-stats">
+                <div class="panel-stat"><b>4 张</b><span>频响 / 脉冲 / 瀑布 / 相位</span></div>
+                <div class="panel-stat"><b>0 写入</b><span>不碰你的 DSP</span></div>
+                <div class="panel-stat"><b>30 分钟</b><span>完整功能免费试用</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="cover-foot"><span><b>车声梦工厂</b> · 车载声场测绘与调音参考工具</span><span>适用对象：车主 · 音响爱好者 · 初级调音师 · 门店技师</span></div>
+        </article>
+
+        <!-- ===== 02 五步 ===== -->
+        <article class="slide" data-group="了解它" data-title="5 步走完一次调音" data-short="5 步走完">
+          <div class="slide-top"><span class="slide-brand"><i><svg viewBox="0 0 24 24" fill="none"><path d="M4 13c2.8-5.4 4.7-5.4 7.6 0s4.8 5.4 7.6 0 3.1-3 3.1-3" stroke="#1a0f02" stroke-width="2.4" stroke-linecap="round"/></svg></i>CSMF · CAR SOUND LAB</span><span class="slide-num">02 / 16</span></div>
+          <div class="slide-kicker">START HERE</div>
+          <h2 class="slide-title">这本手册，按一次<em>真实上车流程</em>展开</h2>
+          <p class="slide-desc">不用从头背完。先跟着 01 → 05 走一遍，遇到问题再回来查。</p>
+          <div class="slide-body">
+            <div class="steps5">
+              <div class="step-card"><div class="num-badge">01</div><h3>建工程</h3><p>填车型、测量位，按原车喇叭 / DSP 路数选 <b>4–64 路</b>。</p></div>
+              <div class="step-card"><div class="num-badge">02</div><h3>扫频测量</h3><p>在线测量或车机离线，DSP 逐个通道出声，手机 / 电脑录音。</p></div>
+              <div class="step-card"><div class="num-badge">03</div><h3>看曲线</h3><p><b>频响、脉冲、瀑布、相位</b>四张图，一眼看清延时差、极性和频段能量。</p></div>
+              <div class="step-card"><div class="num-badge">04</div><h3>抄参数</h3><p>延时、极性、PEQ、分频建议全部列出；支持一键复制或导出 CSV。</p></div>
+              <div class="step-card"><div class="num-badge">05</div><h3>复测出报告</h3><p>在原厂调音软件里手工录入，调完再测一轮，导出 PNG + CSV 留档。</p></div>
+            </div>
+            <div class="fact-row">
+              <div class="fact"><b>64 路</b><span>最高逐喇叭扫频测量</span></div>
+              <div class="fact"><b>4 张图</b><span>频响 / 脉冲 / 瀑布 / 相位</span></div>
+              <div class="fact"><b>0 写入</b><span>只测声场，只出参数建议</span></div>
+            </div>
+          </div>
+          <div class="slide-foot"><span><b>提示：</b>第一次使用，先跑通一台 4 路或 8 路工程，再升级到更多通道。</span><span>02</span></div>
+        </article>
+
+        <!-- ===== 03 产品定位 ===== -->
+        <article class="slide" data-group="了解它" data-title="产品定位：用数据说话" data-short="产品定位">
+          <div class="slide-top"><span class="slide-brand"><i><svg viewBox="0 0 24 24" fill="none"><path d="M4 13c2.8-5.4 4.7-5.4 7.6 0s4.8 5.4 7.6 0 3.1-3 3.1-3" stroke="#1a0f02" stroke-width="2.4" stroke-linecap="round"/></svg></i>CSMF · CAR SOUND LAB</span><span class="slide-num">03 / 16</span></div>
+          <div class="slide-kicker">WHY CSMF</div>
+          <h2 class="slide-title">耳朵听着“怪”，先用数据把它<em>说清楚</em></h2>
+          <p class="slide-desc">调音最怕的不是不会调，而是不知道问题出在哪一层：延时、相位、分频，还是某个频段多了一截。</p>
+          <div class="slide-body">
+            <div class="two-col">
+              <div class="compare-left">
+                <div class="quote-card">
+                  <div class="label"><i></i>靠耳朵猜</div>
+                  <p>“某个频段太响”常被误判成“另一个喇叭太弱”；高音、中低音、低音炮装在不同位置，车门会反射、座椅会挡声，只靠耳朵很容易被带偏。</p>
+                </div>
+                <div class="quote-card good">
+                  <div class="label"><i></i>用数据看</div>
+                  <p>用一条对数扫频和一支麦克风，把每只喇叭的<strong>脉冲响应、频响、相位、相对延时</strong>算出来。先看见问题，再决定要不要动 DSP。</p>
+                </div>
+                <div class="note-strip"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.4 3 7.6 7.5 9.5 4.5-1.9 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m8.6 12 2.2 2.2 4.6-4.7"/></svg><span><b>只测不写：</b>不连接、不读取、不写入任何 DSP，参数由你在原厂软件里手工录入。</span></div>
+              </div>
+              <div class="value-stack">
+                <div class="value-line"><div class="num-badge">01</div><div><h3>先测 · 不再靠猜</h3><p>逐个喇叭扫频，延时、极性、频响、相位直接看曲线。弱信号通道明确标成「—」，不拿假数字骗人。</p></div></div>
+                <div class="value-line"><div class="num-badge">02</div><div><h3>再调 · 参数能直接抄</h3><p>给出延时、极性、PEQ、分频建议，一键复制参数清单或导出 CSV；录入原厂软件后回来复测。</p></div></div>
+                <div class="value-line"><div class="num-badge">03</div><div><h3>复查 · 前后能对比</h3><p>内录「调前 / 调后」做 A-B 试听，生成 PNG 报告留档。不是耳朵“感觉好了”，而是数据也好了。</p></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-foot"><span><b>车声梦工厂</b> · 车载声场测绘与调音参考工具</span><span>03</span></div>
+        </article>
+
+        <!-- ===== 04 闭环 ===== -->
+        <article class="slide" data-group="了解它" data-title="完整闭环：测→调→复测" data-short="完整闭环">
+          <div class="slide-top"><span class="slide-brand"><i><svg viewBox="0 0 24 24" fill="none"><path d="M4 13c2.8-5.4 4.7-5.4 7.6 0s4.8 5.4 7.6 0 3.1-3 3.1-3" stroke="#1a0f02" stroke-width="2.4" stroke-linecap="round"/></svg></i>CSMF · CAR SOUND LAB</span><span class="slide-num">04 / 16</span></div>
+          <div class="slide-kicker">WORKFLOW</div>
+          <h2 class="slide-title">从上车测量到 <em>DSP 复测</em>：一条完整闭环</h2>
+          <p class="slide-desc">测量只是起点，真正的结果，要在原厂软件里录入并复测之后才算完成。</p>
+          <div class="slide-body">
+            <div class="pipeline">
+              <div class="pipe-card"><div class="num-badge">01</div><h3>建工程</h3><p>车型 / 测量位 / 系统通道数<br>按车机或 <b>DSP 实际路数</b>选择</p></div>
+              <div class="pipe-card"><div class="num-badge">02</div><h3>采集数据</h3><p>逐喇叭在线测量，或<br>车机播放 WAV，<b>手机只录</b></p></div>
+              <div class="pipe-card"><div class="num-badge">03</div><h3>看曲线</h3><p><b>频响 / 脉冲 / 瀑布 / 相位</b><br>延时与极性一眼对照</p></div>
+              <div class="pipe-card"><div class="num-badge">04</div><h3>读建议</h3><p>延时、相对极性、PEQ<br>分频 -6 dB 点与频段能量</p></div>
+              <div class="pipe-card"><div class="num-badge">05</div><h3>录入 + 复测</h3><p>在<b>原厂调音软件</b>中逐项填写，<br>不导入预设；改完再测一轮</p></div>
+            </div>
+            <div class="loop-banner"><p><b>调完再测一轮</b>，同一位置、同一音量、同一首歌，用内录做 A-B 对比。</p><span>测 → 看 → 抄 → 录 → 复测</span></div>
+          </div>
+          <div class="slide-foot"><span><b>说明：</b>第 04–05 步是手工环节，车声梦工厂不读取、不写入任何 DSP。</span><span>04</span></div>
+        </article>
+
+        <!-- ===== 05 建工程 ===== -->
+        <article class="slide" data-group="五步流程" data-title="01 建工程" data-short="01 建工程">
+          <div class="slide-top"><span class="slide-brand"><i><svg viewBox="0 0 24 24" fill="none"><path d="M4 13c2.8-5.4 4.7-5.4 7.6 0s4.8 5.4 7.6 0 3.1-3 3.1-3" stroke="#1a0f02" stroke-width="2.4" stroke-linecap="round"/></svg></i>CSMF · CAR SOUND LAB</span><span class="slide-num">05 / 16</span></div>
+          <div class="slide-kicker">STEP 01 · PROJECT</div>
+          <h2 class="slide-title">建工程：先把<em>车和系统</em>说清楚</h2>
+          <p class="slide-desc">车型、测量位置和系统通道数，决定了后面曲线和延时表的基准。</p>
+          <div class="slide-body">
+            <div class="split">
+              <div class="spec-list">
+                <div class="spec-item"><div class="mark">01</div><div><h3>按原车 / DSP 路数选通道</h3><p>支持 <b>4 / 6 / 8 / 10 / 12 / 16 / 20 / 24 / 32 / 40 / 48 / 64 路</b>；原车 8 喇叭就建 8 路，不瞎填。</p></div></div>
+                <div class="spec-item"><div class="mark">02</div><div><h3>车型记忆</h3><p>填一次车型与测量位，下次新建工程可直接带出上次的通道配置。</p></div></div>
+                <div class="spec-item"><div class="mark">03</div><div><h3>通道名自由改</h3><p>「左前中低音」「仪表台中置」「低音炮」……改名后曲线、建议、报告一起同步。</p></div></div>
+                <div class="spec-item"><div class="mark">04</div><div><h3>测量场景先定好</h3><p>填写测量位（如主驾耳位）；同一台车、同一个位置，数据才有可比性。</p></div></div>
+              </div>
+              <div class="ui-card" aria-hidden="true">
+                <div class="ui-bar"><span class="dots"><i></i><i></i><i></i></span><b>CSMF · 新建工程</b><em>最高 64 路</em></div>
+                <div class="ui-card-inner">
+                  <div class="ui-label">车型 / 系统</div>
+                  <div class="ui-field"><strong>奔驰 E300L 时尚型</strong><span>8 路 · 原车 8 喇叭</span></div>
+                  <div class="ui-label">系统通道数</div>
+                  <div class="channel-pills">
+                    <span>4</span><span>6</span><span class="on">8</span><span>10</span><span>12</span><span>16</span><span>20</span><span>24</span><span>32</span><span>40</span><span>48</span><span>64</span>
+                  </div>
+                  <div class="ui-label">通道列表</div>
+                  <div class="ui-channel-list">
+                    <div class="ui-ch"><i></i>左前中低音</div><div class="ui-ch"><i></i>右前中低音</div>
+                    <div class="ui-ch"><i></i>左前高音</div><div class="ui-ch"><i></i>右前高音</div>
+                    <div class="ui-ch"><i></i>左后中低音</div><div class="ui-ch"><i></i>右后中低音</div>
+                    <div class="ui-ch"><i></i>左后高音</div><div class="ui-ch"><i></i>右后高音</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-foot"><span><b>示例：</b>2024 款奔驰 E300L 时尚型原车 8 喇叭 → 建 8 路工程，一只喇叭对应一路。</span><span>05</span></div>
+        </article>
+
+        <!-- ===== 06 测量 ===== -->
+        <article class="slide" data-group="五步流程" data-title="02 接链路与扫频" data-short="02 扫频测量">
+          <div class="slide-top"><span class="slide-brand"><i><svg viewBox="0 0 24 24" fill="none"><path d="M4 13c2.8-5.4 4.7-5.4 7.6 0s4.8 5.4 7.6 0 3.1-3 3.1-3" stroke="#1a0f02" stroke-width="2.4" stroke-linecap="round"/></svg></i>CSMF · CAR SOUND LAB</span><span class="slide-num">06 / 16</span></div>
+          <div class="slide-kicker">STEP 02 · MEASURE</div>
+          <h2 class="slide-title">接好链路，<em>一只一只</em>测</h2>
+          <p class="slide-desc">DSP 逐个通道出声，手机 / 电脑录音；先低电平试音，保护耳朵也保护喇叭。</p>
+          <div class="slide-body">
+            <div class="mode-grid">
+              <div class="mode-card">
+                <div class="top"><h3>在线测量</h3><span class="chip o">直接出声</span></div>
+                <p>手机或电脑直接播放扫频，同时用麦克风录音；适合能直接把测试声送到 DSP 的链路。</p>
+                <ul class="mini-list"><li>USB / AUX / 外接声卡优先</li><li>支持蓝牙 A2DP、CarPlay / HiCar / CarLife（有精度提示）</li></ul>
+              </div>
+              <div class="mode-card">
+                <div class="top"><h3>车机离线</h3><span class="chip t">无需接车机</span></div>
+                <p>软件导出 WAV 测试音轨 → <b>车机播放</b> → 手机只负责录音，自动分段。</p>
+                <ul class="mini-list"><li>8 秒扫频轨 / 30 秒粉红噪声轨</li><li>适合原车主机不好直接接入的情况</li></ul>
+              </div>
+            </div>
+            <div class="measure-bottom">
+              <div class="progress-ui">
+                <div class="progress-ui-head"><b>测量进度 · 8 路工程</b><span>已测 6 / 8 路</span></div>
+                <div class="prog-row done"><span>左前中低音</span><span class="bar"><i style="width:100%"></i></span><em>已测</em></div>
+                <div class="prog-row done"><span>右前中低音</span><span class="bar"><i style="width:100%"></i></span><em>已测</em></div>
+                <div class="prog-row done"><span>左前高音</span><span class="bar"><i style="width:100%"></i></span><em>已测</em></div>
+                <div class="prog-row weak"><span>右前高音</span><span class="bar"><i style="width:22%"></i></span><em>信号弱 · —</em></div>
+                <div class="prog-row done"><span>左后中低音</span><span class="bar"><i style="width:100%"></i></span><em>已测</em></div>
+                <div class="prog-row done"><span>右后中低音</span><span class="bar"><i style="width:100%"></i></span><em>已测</em></div>
+              </div>
+              <div class="mode-card">
+                <div class="top"><h3>扫频设置</h3><span class="chip">1–5 秒可选</span></div>
+                <p><b>2 秒够用</b>；环境嘈杂选 3–5 秒。先 -18 dBFS 左右低电平试音，确认每一路都出声。</p>
+                <ul class="mini-list">
+                  <li><b>信号质量分</b>：弱通道直接显示「—」，不输出假延时</li>
+                  <li>记录实际出声通道与类型（蓝牙 / 车机互联有风险提示）</li>
+                  <li>采集结束提示：N 路没收到声音 / 一路都没收到声音</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="slide-foot"><span><b>小提醒：</b>车内 50 ms 约 17 米延时不可能；异常数据会被自动判废。</span><span>06</span></div>
+        </article>
+
+        <!-- ===== 07 四张图 ===== -->
+        <article class="slide" data-group="五步流程" data-title="03 四张图看声场" data-short="03 看曲线">
+          <div class="slide-top"><span class="slide-brand"><i><svg viewBox="0 0 24 24" fill="none"><path d="M4 13c2.8-5.4 4.7-5.4 7.6 0s4.8 5.4 7.6 0 3.1-3 3.1-3" stroke="#1a0f02" stroke-width="2.4" stroke-linecap="round"/></svg></i>CSMF · CAR SOUND LAB</span><span class="slide-num">07 / 16</span></div>
+          <div class="slide-kicker">STEP 03 · CURVES</div>
+          <h2 class="slide-title">四张图，把<em>声场</em>看透</h2>
+          <p class="slide-desc">频响、脉冲、瀑布、相位一屏切换。延时差、极性、频段能量、衰减趋势，不靠猜。</p>
+          <div class="slide-body">
+            <div class="chart-grid">
+              <div class="chart-slide">
+                <div class="chart-box"><svg viewBox="0 0 240 150" fill="none"><g stroke="rgba(255,255,255,.08)" stroke-width="1"><path d="M24 18H230M24 50H230M24 82H230M24 114H230M24 18V134M76 18V134M128 18V134M180 18V134M230 18V134"/></g><path d="M24 88 C42 86 54 56 76 52 C98 48 106 86 128 84 C148 82 156 60 180 64 C200 67 212 82 230 72" stroke="#ff981c" stroke-width="2.5" stroke-linecap="round"/><circle cx="76" cy="52" r="3.5" fill="#0b1015" stroke="#ffbd63" stroke-width="2"/><g font-size="8" fill="#5e6c7a" font-family="Consolas,monospace"><text x="4" y="120">30</text><text x="44" y="120">60</text><text x="96" y="120">250</text><text x="148" y="120">1k</text><text x="192" y="120">4k</text></g><text x="28" y="22" font-size="9" fill="#687786" font-family="Consolas,monospace">dB</text></svg></div>
+                <div class="k">01 / FREQUENCY RESPONSE</div><h3>频响</h3><p>20 Hz–20 kHz 各频段相对声压：看哪里多、哪里少、哪里塌陷。</p>
+              </div>
+              <div class="chart-slide t">
+                <div class="chart-box"><svg viewBox="0 0 240 150" fill="none"><g stroke="rgba(255,255,255,.08)" stroke-width="1"><path d="M24 18H230M24 50H230M24 82H230M24 114H230M24 18V134M76 18V134M128 18V134M180 18V134M230 18V134"/></g><path d="M24 108 H62 L72 106 L82 24 L92 106 L116 108 L126 62 L136 108 L162 110 L180 78 L190 110 H230" stroke="#62e0c8" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 108 H230" stroke="rgba(255,255,255,.16)" stroke-width="1" stroke-dasharray="3 4"/><circle cx="82" cy="24" r="3.5" fill="#0b1015" stroke="#62e0c8" stroke-width="2"/><text x="92" y="34" font-size="9" fill="#62e0c8" font-family="Consolas,monospace">首峰 ↑ 正相</text></svg></div>
+                <div class="k">02 / IMPULSE</div><h3>脉冲</h3><p>喇叭发出脉冲后，车厢里实际返回的一串到达波；看第一峰时间与朝向。</p>
+              </div>
+              <div class="chart-slide b">
+                <div class="chart-box"><svg viewBox="0 0 240 150" fill="none"><g stroke="rgba(255,255,255,.08)" stroke-width="1"><path d="M24 18H230M24 50H230M24 82H230M24 114H230M24 18V134M76 18V134M128 18V134M180 18V134M230 18V134"/></g><g stroke="#66b8ff" stroke-linecap="round"><path d="M42 115V42" stroke-width="5" opacity=".9"/><path d="M78 116V58" stroke-width="4" opacity=".72"/><path d="M114 118V76" stroke-width="3.5" opacity=".55"/><path d="M150 119V94" stroke-width="3" opacity=".4"/><path d="M186 120V108" stroke-width="2.5" opacity=".28"/></g><path d="M24 128H230" stroke="rgba(255,255,255,.16)" stroke-width="1"/><text x="28" y="28" font-size="9" fill="#66b8ff" font-family="Consolas,monospace">能量 / 时间</text></svg></div>
+                <div class="k">03 / WATERFALL</div><h3>瀑布</h3><p>频率 × 时间 × 能量三轴图，看余振、拖尾和 RT30。</p>
+              </div>
+              <div class="chart-slide v">
+                <div class="chart-box"><svg viewBox="0 0 240 150" fill="none"><g stroke="rgba(255,255,255,.08)" stroke-width="1"><path d="M24 18H230M24 50H230M24 82H230M24 114H230M24 18V134M76 18V134M128 18V134M180 18V134M230 18V134"/></g><path d="M24 60 L58 72 L76 92 M76 32 L98 50 L128 58 M128 78 L158 92 L180 62 M180 38 L208 54 L230 64" stroke="#b49cff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 60H230" stroke="rgba(255,255,255,.14)" stroke-width="1" stroke-dasharray="3 4"/><text x="28" y="28" font-size="9" fill="#b49cff" font-family="Consolas,monospace">相位 / 群延时</text></svg></div>
+                <div class="k">04 / PHASE</div><h3>相位</h3><p>不同频率的到达相位与延时变化；相位曲线缠绕、跳变不等于“坏了”。</p>
+              </div>
+            </div>
+          </div>
+          <div class="slide-foot"><span><b>读图顺序：</b>先看有没有信号 → 再看脉冲第一峰和极性 → 再看频响 / 瀑布 / 相位。</span><span>07</span></div>
+        </article>
+
+        <!-- ===== 08 读建议 ===== -->
+        <article class="slide" data-group="五步流程" data-title="04 读建议抄参数" data-short="04 抄参数">
+          <div class="slide-top"><span class="slide-brand"><i><svg viewBox="0 0 24 24" fill="none"><path d="M4 13c2.8-5.4 4.7-5.4 7.6 0s4.8 5.4 7.6 0 3.1-3 3.1-3" stroke="#1a0f02" stroke-width="2.4" stroke-linecap="round"/></svg></i>CSMF · CAR SOUND LAB</span><span class="slide-num">08 / 16</span></div>
+          <div class="slide-kicker">STEP 04 · SUGGESTIONS</div>
+          <h2 class="slide-title">从曲线到<em>能抄的参数</em></h2>
+          <p class="slide-desc">软件给出的是参考起点、是方向，不是“一键好声”。所有数值都要你在原厂调音软件里手动录入。</p>
+          <div class="slide-body">
+            <div class="two-col">
+              <div class="advice-grid">
+                <div class="advice-card"><div class="head"><span class="tag-dot"></span><h3>延时</h3></div><p>每只喇叭到达麦克风的时间差，以基准通道为 0。例：右前高音 <b>+0.38 ms ≈ 13 cm</b>。</p></div>
+                <div class="advice-card"><div class="head"><span class="tag-dot"></span><h3>极性</h3></div><p>看脉冲第一峰朝上还是朝下。反相先倒 180°，<b>别拿 EQ 硬补</b>。</p></div>
+                <div class="advice-card"><div class="head"><span class="tag-dot"></span><h3>PEQ</h3></div><p>频率 + 增益 + Q 三参数，针对目标峰谷。和 31 段图形 EQ 不是一回事。</p></div>
+                <div class="advice-card"><div class="head"><span class="tag-dot"></span><h3>分频 -6 dB 点</h3></div><p>高通 / 低通衰减到 -6 dB 的参考频率，结合喇叭素质与实车听感调整。</p></div>
+              </div>
+              <div>
+                <div class="code-card">
+                  <div class="code-head"><span>参数清单 · 左前中低音为基准</span><em>界面示意</em></div>
+                  <div class="code-body">通道          延时        极性
+<span class="t">左前中低音</span>    <span class="d">0.00 ms</span>    正相 <span class="d">（基准）</span>
+<span class="t">右前中低音</span>    <span class="o">+2.35 ms</span>   正相
+<span class="t">右前高音</span>      <span class="o">+0.38 ms</span>   反相 → 倒 180°
+<span class="t">低音炮</span>        <span class="o">+3.69 ms</span>   正相
+
+分频参考      HPF 70 Hz / 12 dB
+PEQ 建议      250 Hz  -2.5 dB  Q 1.4
+              2 kHz   +1.5 dB  Q 1.0
+<span class="d">（数值为演示，最终以实车复测为准）</span></div>
+                  <div class="code-actions"><span>一键复制参数清单</span><span>导出 CSV</span></div>
+                </div>
+                <div class="note-strip" style="margin-top:12px"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.4 3 7.6 7.5 9.5 4.5-1.9 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m8.6 12 2.2 2.2 4.6-4.7"/></svg><span><b>抄完记得复测：</b>改完一个参数，就重测一轮，确认数据真的变好了。</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-foot"><span><b>提示：</b>参数是参考起点；不同喇叭、安装位、车门结构，结果会不同。</span><span>08</span></div>
+        </article>
+
+        <!-- ===== 09 DSP 预设对照 ===== -->
+        <article class="slide" data-group="进阶用法" data-title="DSP 预设对照" data-short="预设对照">
+          <div class="slide-top"><span class="slide-brand"><i><svg viewBox="0 0 24 24" fill="none"><path d="M4 13c2.8-5.4 4.7-5.4 7.6 0s4.8 5.4 7.6 0 3.1-3 3.1-3" stroke="#1a0f02" stroke-width="2.4" stroke-linecap="round"/></svg></i>CSMF · CAR SOUND LAB</span><span class="slide-num">09 / 16</span></div>
+          <div class="slide-kicker">PRESET DIFF</div>
+          <h2 class="slide-title">DSP 预设对照：导入就看<em>还差多少</em></h2>
+          <p class="slide-desc">把预设延时和实测延时各自减掉最短通道，直接给出每路还差几毫秒。</p>
+          <div class="slide-body">
+            <div class="two-col">
+              <div>
+                <div class="format-list">
+                  <div class="format-item"><b>.acme</b><span>中性 / 妙知 / 阿科米</span></div>
+                  <div class="format-item"><b>DEGO</b><span>A6812 预设文件</span></div>
+                  <div class="format-item"><b>表格 / 文本</b><span>CSV / TSV / TXT / JSON</span></div>
+                </div>
+                <div class="note-strip" style="margin-top:14px"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.4 3 7.6 7.5 9.5 4.5-1.9 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m8.6 12 2.2 2.2 4.6-4.7"/></svg><span>按<b>同名或顺序</b>对位；只做对照，不读取、不写入 DSP。</span></div>
+              </div>
+              <div class="compare-card">
+                <div class="compare-head"><span>通道</span><span>预设（相对）</span><span>实测（相对）</span><span style="text-align:right">差值</span></div>
+                <div class="compare-row"><span class="n">左前中低音</span><span class="m">3.69 ms</span><span class="m">0.00 ms</span><span class="up">+3.69</span></div>
+                <div class="compare-row"><span class="n">右前中低音</span><span class="m">2.35 ms</span><span class="m">2.35 ms</span><span class="up" style="color:var(--teal)">0.00</span></div>
+                <div class="compare-row"><span class="n">右前高音</span><span class="m">1.95 ms</span><span class="m">0.38 ms</span><span class="up">-1.57</span></div>
+                <div class="compare-row"><span class="n">低音炮</span><span class="m">0.00 ms</span><span class="m">1.30 ms</span><span class="up">-1.30</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-foot"><span><b>用法：</b>导入当前 DSP 预设 → 看差值 → 在原厂软件里微调 → 复测确认。</span><span>09</span></div>
+        </article>
+
+        <!-- ===== 10 监听与内录 ===== -->
+        <article class="slide" data-group="进阶用法" data-title="监听与内录 A-B" data-short="监听与 A-B">
+          <div class="slide-top"><span class="slide-brand"><i><svg viewBox="0 0 24 24" fill="none"><path d="M4 13c2.8-5.4 4.7-5.4 7.6 0s4.8 5.4 7.6 0 3.1-3 3.1-3" stroke="#1a0f02" stroke-width="2.4" stroke-linecap="round"/></svg></i>CSMF · CAR SOUND LAB</span><span class="slide-num">10 / 16</span></div>
+          <div class="slide-kicker">LISTEN · RECORD · COMPARE</div>
+          <h2 class="slide-title">边调边听，<em>调前 / 调后</em>有对比</h2>
+          <p class="slide-desc">同一段路、同一首歌、同一音量：先录「调前」，再录「调后」，改完直接对比。</p>
+          <div class="slide-body">
+            <div class="two-col">
+              <div class="meter-card">
+                <div class="meter-head"><b>实时监听</b><span>● LIVE · 1/3 OCT</span></div>
+                <div class="meter-bars">
+                  <i style="--h:34%"></i><i style="--h:52%"></i><i style="--h:74%"></i><i style="--h:46%"></i><i style="--h:63%"></i><i style="--h:88%"></i><i style="--h:55%"></i><i style="--h:40%"></i><i style="--h:68%"></i><i style="--h:30%"></i><i style="--h:49%"></i><i style="--h:36%"></i><i style="--h:58%"></i><i style="--h:44%"></i><i style="--h:50%"></i><i style="--h:32%"></i>
+                </div>
+                <div class="meter-tags"><span class="chip o">实时电平</span><span class="chip t">1/3 倍频程频谱</span><span class="chip b">底噪检测</span><span class="chip">原生麦克风锁定</span></div>
+              </div>
+              <div>
+                <div class="ab-grid">
+                  <div class="ab-card"><div class="ab-label"><span>调前 A</span><em>BEFORE</em></div><div class="ab-wave"><svg viewBox="0 0 220 80" fill="none"><g stroke="rgba(255,255,255,.075)" stroke-width="1"><path d="M0 20H220M0 40H220M0 60H220"/></g><path d="M0 45 C20 44 28 22 48 24 C68 26 76 62 98 58 C118 54 130 30 152 36 C174 42 184 64 206 50 L220 46" stroke="#ff981c" stroke-width="2" stroke-linecap="round"/></svg></div></div>
+                  <div class="ab-card b"><div class="ab-label"><span>调后 B</span><em>AFTER</em></div><div class="ab-wave"><svg viewBox="0 0 220 80" fill="none"><g stroke="rgba(255,255,255,.075)" stroke-width="1"><path d="M0 20H220M0 40H220M0 60H220"/></g><path d="M0 47 C20 45 28 30 48 31 C68 32 78 52 98 50 C118 48 130 34 152 37 C174 40 185 52 206 45 L220 43" stroke="#62e0c8" stroke-width="2" stroke-linecap="round"/></svg></div></div>
+                </div>
+                <div class="note-strip" style="margin-top:13px"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg><span>录音库与内录可回放；先听氛围，再看数据。</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-foot"><span><b>关键：</b>做 A-B 时别换歌、别改音量、别开车窗；否则对比没有意义。</span><span>10</span></div>
+        </article>
+
+        <!-- ===== 11 报告 ===== -->
+        <article class="slide" data-group="进阶用法" data-title="报告与留档" data-short="报告留档">
+          <div class="slide-top"><span class="slide-brand"><i><svg viewBox="0 0 24 24" fill="none"><path d="M4 13c2.8-5.4 4.7-5.4 7.6 0s4.8 5.4 7.6 0 3.1-3 3.1-3" stroke="#1a0f02" stroke-width="2.4" stroke-linecap="round"/></svg></i>CSMF · CAR SOUND LAB</span><span class="slide-num">11 / 16</span></div>
+          <div class="slide-kicker">REPORT</div>
+          <h2 class="slide-title">报告留档：一次测量，<em>留下证据</em></h2>
+          <p class="slide-desc">记录车型、测量位、通道状态、弱信号、串音和重复次数；调完能复查、能对比、能给到店沟通。</p>
+          <div class="slide-body">
+            <div class="two-col">
+              <div class="report-mock" aria-hidden="true">
+                <div class="report-head"><b>车声梦工厂 · 声场测量报告</b><span>CSMF REPORT</span></div>
+                <div class="report-body">
+                  <div class="report-kpis">
+                    <div class="report-kpi"><small>车型</small><b>E300L · 8 路</b></div>
+                    <div class="report-kpi"><small>测量位</small><b>主驾耳位</b></div>
+                    <div class="report-kpi"><small>信号质量</small><b style="color:var(--accent-2)">92 分</b></div>
+                  </div>
+                  <div class="report-chart">
+                    <svg viewBox="0 0 420 140" fill="none">
+                      <defs><linearGradient id="repFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff981c" stop-opacity=".22"/><stop offset="1" stop-color="#ff981c" stop-opacity="0"/></linearGradient></defs>
+                      <g stroke="rgba(255,255,255,.07)" stroke-width="1"><path d="M0 24H420M0 56H420M0 88H420M0 120H420M64 0V140M128 0V140M192 0V140M256 0V140M320 0V140"/></g>
+                      <path d="M0 82 C32 78 48 56 76 58 C104 60 116 92 144 90 C174 88 184 54 212 52 C240 50 252 82 280 84 C308 86 328 62 352 64 C378 66 400 86 420 78 L420 140 L0 140Z" fill="url(#repFill)"/>
+                      <path d="M0 82 C32 78 48 56 76 58 C104 60 116 92 144 90 C174 88 184 54 212 52 C240 50 252 82 280 84 C308 86 328 62 352 64 C378 66 400 86 420 78" stroke="#ff981c" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div class="export-list">
+                <div class="export-line"><div class="export-ico">PNG</div><div><h3>报告长图</h3><p>一张图看完车型、曲线、延时表、极性和建议，适合发群里 / 留档。</p></div></div>
+                <div class="export-line"><div class="export-ico">CSV</div><div><h3>参数清单</h3><p>延时、极性、PEQ、分频建议逐项列出，方便抄进原厂调音软件。</p></div></div>
+                <div class="export-line"><div class="export-ico">JSON</div><div><h3>工程文件</h3><p>完整工程数据留在本机；换设备或重装前，先导出 JSON 备份。</p></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-foot"><span><b>注意：</b>工程、录音、报告默认保存在本机，卸载应用或清理数据前请先导出。</span><span>11</span></div>
+        </article>
+
+        <!-- ===== 12 边界 ===== -->
+        <article class="slide" data-group="进阶用法" data-title="离线·蓝牙·校准麦" data-short="边界与校准">
+          <div class="slide-top"><span class="slide-brand"><i><svg viewBox="0 0 24 24" fill="none"><path d="M4 13c2.8-5.4 4.7-5.4 7.6 0s4.8 5.4 7.6 0 3.1-3 3.1-3" stroke="#1a0f02" stroke-width="2.4" stroke-linecap="round"/></svg></i>CSMF · CAR SOUND LAB</span><span class="slide-num">12 / 16</span></div>
+          <div class="slide-kicker">BOUNDARIES</div>
+          <h2 class="slide-title">车机离线 · 蓝牙互联 · 校准麦：<em>边界先讲清</em></h2>
+          <p class="slide-desc">不是每一条链路都一样准。软件会记录实际出声通道并给出提示，你要知道哪些数据能抄、哪些只能看趋势。</p>
+          <div class="slide-body">
+            <div class="three-col">
+              <div class="boundary-card">
+                <div class="head"><h3>车机离线</h3><span class="chip t">推荐</span></div>
+                <p>车机放，手机录。导出 <b>WAV 测试音轨</b>给车机播放，手机只负责录音并自动分段。</p>
+                <ul class="mini-ul"><li>8 秒扫频 / 30 秒粉红噪声</li><li>适合原车主机无法直接接软件的场景</li><li>结果会标注「车机离线」来源</li></ul>
+              </div>
+              <div class="boundary-card">
+                <div class="head"><h3>蓝牙 / 车机互联</h3><span class="chip b">参考</span></div>
+                <p><b>蓝牙 A2DP 有损</b>：通道间相对延时可用，绝对延时和高频只能看趋势；CarPlay / HiCar / CarLife 经过车机处理，按参考使用。</p>
+                <ul class="mini-ul"><li>录音侧锁定手机麦克风</li><li>避免被车机蓝牙通话麦顶替</li><li>结果页会标注链路与风险</li></ul>
+              </div>
+              <div class="boundary-card">
+                <div class="head"><h3>校准麦克风</h3><span class="chip o">进阶</span></div>
+                <p>内置麦克风只作<b>参考级</b>。正式调音建议使用 UMIK-1 / UMM-6 等校准麦，并在「高级 · 校准麦补偿」导入 CSV 校准文件。</p>
+                <ul class="mini-ul"><li>CSV：频率, 偏差 dB（1/3 倍频程）</li><li>没有校准文件也能用，其他功能不受影响</li><li>手机对 20–60 Hz 拾取弱，低频结论要人耳复核</li></ul>
+              </div>
+            </div>
+            <div class="note-strip" style="margin-top:16px"><svg class="icon" viewBox="0 0 24 24"><path d="M12 4 3.5 19.5h17L12 4Z"/><path d="M12 10v4.5m0 2.7v.1"/></svg><span><b>测量结果是调音参考，不是仪器证书</b>，也不能替代专业声学设备和有经验的耳朵。</span></div>
+          </div>
+          <div class="slide-foot"><span><b>安全前提：</b>车辆停稳、平地、熄火或稳定怠速；关闭空调、车窗、车门；不要在行驶中操作。</span><span>12</span></div>
+        </article>
+
+        <!-- ===== 13 典型场景 ===== -->
+        <article class="slide" data-group="进阶用法" data-title="三个典型排查场景" data-short="典型场景">
+          <div class="slide-top"><span class="slide-brand"><i><svg viewBox="0 0 24 24" fill="none"><path d="M4 13c2.8-5.4 4.7-5.4 7.6 0s4.8 5.4 7.6 0 3.1-3 3.1-3" stroke="#1a0f02" stroke-width="2.4" stroke-linecap="round"/></svg></i>CSMF · CAR SOUND LAB</span><span class="slide-num">13 / 16</span></div>
+          <div class="slide-kicker">COMMON SCENARIOS</div>
+          <h2 class="slide-title">三个典型场景，用<em>数据</em>找到入口</h2>
+          <p class="slide-desc">同样的“听感不对”，背后可能是相位、延时、分频或箱体共振。先测，再决定改哪里。</p>
+          <div class="slide-body">
+            <div class="scene-grid">
+              <div class="scene-card">
+                <div class="scene-symptom">场景 01 · 低音散、没量感</div>
+                <h3>两只喇叭在<br>互相抵消？</h3>
+                <div class="scene-arrow">→ 先看脉冲极性</div>
+                <p>摆麦测脉冲：主峰朝上是正相，朝下是反相。反相先 <b>倒 180°</b>，别拿 EQ 硬补。</p>
+                <div class="chips"><span class="chip o">脉冲 / 极性</span><span class="chip">正相反相</span></div>
+              </div>
+              <div class="scene-card">
+                <div class="scene-symptom">场景 02 · 低音炮跟门板脱节</div>
+                <h3>低频是有了，<br>但总慢半拍？</h3>
+                <div class="scene-arrow">→ 对齐相对延时 + 分频</div>
+                <p>先看实测延时表和低音炮分频衔接，确认低音炮与中低音的到达时间；<b>先对齐，再谈量感</b>。</p>
+                <div class="chips"><span class="chip o">延时差</span><span class="chip t">分频衔接</span></div>
+              </div>
+              <div class="scene-card">
+                <div class="scene-symptom">场景 03 · 中音像敲木箱</div>
+                <h3>不是高音的问题，<br>是中音在共振？</h3>
+                <div class="scene-arrow">→ 查分频斜率 / 极性 / 安装面</div>
+                <p>把高音静音先听中音，再用扫频看中音低段频响和延时；重点查<b>分频重叠</b>与门板 / 箱体共振。</p>
+                <div class="chips"><span class="chip o">频响扫频</span><span class="chip b">中音排查</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-foot"><span><b>原则：</b>每改一个参数，就复测一次；不要一次动十个地方。</span><span>13</span></div>
+        </article>
+
+        <!-- ===== 14 清单 ===== -->
+        <article class="slide" data-group="进阶用法" data-title="30 分钟上车清单" data-short="30 分钟清单">
+          <div class="slide-top"><span class="slide-brand"><i><svg viewBox="0 0 24 24" fill="none"><path d="M4 13c2.8-5.4 4.7-5.4 7.6 0s4.8 5.4 7.6 0 3.1-3 3.1-3" stroke="#1a0f02" stroke-width="2.4" stroke-linecap="round"/></svg></i>CSMF · CAR SOUND LAB</span><span class="slide-num">14 / 16</span></div>
+          <div class="slide-kicker">QUICK CHECKLIST</div>
+          <h2 class="slide-title">第一次上车：<em>30 分钟</em>速查清单</h2>
+          <p class="slide-desc">照着做一遍，你就会得到第一份可用的声场数据。</p>
+          <div class="slide-body">
+            <div class="split">
+              <div class="check-grid">
+                <div class="check-item"><span class="box">✓</span><p><b>车停稳</b>，平地，熄火或稳定怠速</p></div>
+                <div class="check-item"><span class="box">✓</span><p><b>关空调、车窗、车门</b>，车内保持安静</p></div>
+                <div class="check-item"><span class="box">✓</span><p>建工程：<b>选对通道数</b>，通道名写清楚</p></div>
+                <div class="check-item"><span class="box">✓</span><p><b>低电平试音</b>，确认每一路都能出声</p></div>
+                <div class="check-item"><span class="box">✓</span><p>逐只扫频：<b>2 秒够用</b>，嘈杂环境用 3–5 秒</p></div>
+                <div class="check-item"><span class="box">✓</span><p>看<b>信号质量分</b>，弱通道先重测再继续</p></div>
+                <div class="check-item"><span class="box">✓</span><p>抄延时 / 极性 / PEQ / 分频到<b>原厂软件</b></p></div>
+                <div class="check-item"><span class="box">✓</span><p><b>复测 + 内录 A-B + 导出报告</b>留档</p></div>
+              </div>
+              <div class="check-side">
+                <div>
+                  <div class="big">30<small>min</small></div>
+                  <h3>第一次别急着改 DSP，<br>先测完一台车。</h3>
+                  <p>第一次测量往往不是被软件难住，而是被“其他喇叭没静音”“车机音量太小”“麦克风被手机壳挡住”这些现场问题拖慢。</p>
+                </div>
+                <div class="mini-flow"><b>测</b><i>→</i><b>看</b><i>→</i><b>抄</b><i>→</i><b>录</b><i>→</i><b>复测</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-foot"><span><b>安全：</b>信号发生器与扫频从低电平开始，不要长时间大音量播放。</span><span>14</span></div>
+        </article>
+
+        <!-- ===== 15 FAQ ===== -->
+        <article class="slide" data-group="速查与下载" data-title="常见问题 FAQ" data-short="常见问题">
+          <div class="slide-top"><span class="slide-brand"><i><svg viewBox="0 0 24 24" fill="none"><path d="M4 13c2.8-5.4 4.7-5.4 7.6 0s4.8 5.4 7.6 0 3.1-3 3.1-3" stroke="#1a0f02" stroke-width="2.4" stroke-linecap="round"/></svg></i>CSMF · CAR SOUND LAB</span><span class="slide-num">15 / 16</span></div>
+          <div class="slide-kicker">FAQ</div>
+          <h2 class="slide-title">动手之前，<em>先问清楚</em></h2>
+          <p class="slide-desc">下面这些问题，是车友问得最多的。</p>
+          <div class="slide-body">
+            <div class="faq-grid">
+              <div class="faq-card"><h3>车声梦工厂会修改我的 DSP 吗？</h3><p><b>不会。</b>只做声场测量和参数计算，不连接、不读取、不写入任何 DSP；参数要你在 PC 端原厂调音软件里手工录入，再回来复测。</p></div>
+              <div class="faq-card"><h3>手机内置麦克风测出来准吗？</h3><p>内置麦只做<b>参考级</b>。正式调音建议外接校准麦（UMIK-1 / UMM-6），并导入校准文件；20–60 Hz 超低频建议人耳复核。</p></div>
+              <div class="faq-card"><h3>支持多少路喇叭？可以改名吗？</h3><p>支持 <b>4–64 路</b>配置，常用 4 / 6 / 8 / 10 / 12 / 16 / 20 / 24 / 32 / 40 / 48 / 64 路；每个通道都可以改名。</p></div>
+              <div class="faq-card"><h3>蓝牙、CarPlay、HiCar 能测吗？</h3><p>能。软件会记录实际出声通道并给出精度提示：<b>蓝牙 A2DP 有损</b>，通道间相对延时可用，绝对延时和高频只能看趋势。</p></div>
+              <div class="faq-card"><h3>怎么收费？要注册账号吗？</h3><p><b>30 分钟完整试用</b>；满意再永久买断 <b>¥99</b>，一机一码，不绑账号、不用注册，覆盖安装保留授权。</p></div>
+              <div class="faq-card"><h3>Windows 和 Android 怎么更新？</h3><p>打开软件会自动检查更新，只列 2–3 条要点；也可以重新下载最新版覆盖安装，工程数据和授权会保留。</p></div>
+            </div>
+          </div>
+          <div class="slide-foot"><span><b>还有问题？</b>官网首页 FAQ 和公众号 / 粉丝群都有更多说明。</span><span>15</span></div>
+        </article>
+
+        <!-- ===== 16 结尾 ===== -->
+        <article class="slide ending" data-group="速查与下载" data-title="结尾 · 先测清，再调准" data-short="结尾">
+          <div class="slide-top"><span class="slide-brand"><i><svg viewBox="0 0 24 24" fill="none"><path d="M4 13c2.8-5.4 4.7-5.4 7.6 0s4.8 5.4 7.6 0 3.1-3 3.1-3" stroke="#1a0f02" stroke-width="2.4" stroke-linecap="round"/></svg></i>CSMF · CAR SOUND LAB</span><span class="slide-num">16 / 16</span></div>
+          <div class="ending-kicker">车声梦工厂 · USER MANUAL</div>
+          <h2>先测清，<span>再调准。</span></h2>
+          <p class="ending-desc">别急着换喇叭，先把每只喇叭到达你耳朵的时间、相位和频响测明白。</p>
+          <div class="ending-stats">
+            <div class="ending-stat"><b>4–64 路</b> 逐喇叭扫频</div>
+            <div class="ending-stat"><b>4 张图</b> 频响 / 脉冲 / 瀑布 / 相位</div>
+            <div class="ending-stat"><b>0 写入</b> 不碰你的 DSP</div>
+          </div>
+          <div class="ending-box">
+            <p><b>车声梦工厂 v0.30.46</b> · Windows 10/11 · Android 7.0+ · 30 分钟免费试用 · ¥99 永久买断</p>
+            <small>软件下载：我的粉丝群公告栏 · 官网：csmf-website.csmf.workers.dev</small>
+          </div>
+          <div class="slide-foot"><span><b>车声梦工厂</b> · 车载声场测绘与调音参考工具</span><span>先测声场，再谈听感</span></div>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="controls" aria-label="翻页控制">
+      <button class="ctrl-btn" type="button" id="prevBtn" aria-label="上一页">
+        <svg class="icon" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>
+      </button>
+      <div class="progress-wrap">
+        <div class="progress-meta"><span id="slideLabel">封面 · 先测清，再调准</span><b id="pageCount">01 / 16</b></div>
+        <div class="progress-bar"><i id="progressFill"></i></div>
+      </div>
+      <button class="ctrl-btn" type="button" id="nextBtn" aria-label="下一页">
+        <svg class="icon" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+    <p class="mobile-tip">手机上横屏观看更清晰，也可以下载 PDF 慢慢看。</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var sideList = document.getElementById('sideList');
+  var stage = document.getElementById('stage');
+  var canvas = document.getElementById('slideCanvas');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var slideLabel = document.getElementById('slideLabel');
+  var pageCount = document.getElementById('pageCount');
+  var progressFill = document.getElementById('progressFill');
+  var fullscreenBtn = document.getElementById('fullscreenBtn');
+  var idx = 0;
+  var currentGroup = '';
+
+  slides.forEach(function(s, i){
+    var group = s.getAttribute('data-group') || '';
+    if (group && group !== currentGroup) {
+      currentGroup = group;
+      var g = document.createElement('div');
+      g.className = 'side-group';
+      g.textContent = group;
+      sideList.appendChild(g);
+    }
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'side-btn';
+    b.setAttribute('aria-label', '跳到第 ' + (i + 1) + ' 页：' + (s.getAttribute('data-title') || ''));
+    b.innerHTML = '<span class="side-num">' + ('0' + (i + 1)).slice(-2) + '</span><span>' + (s.getAttribute('data-short') || s.getAttribute('data-title') || '') + '</span>';
+    b.addEventListener('click', function(){ go(i); });
+    sideList.appendChild(b);
+  });
+  var sideBtns = Array.prototype.slice.call(sideList.querySelectorAll('.side-btn'));
+
+  function pad(n){ return ('0' + n).slice(-2); }
+
+  function fitCanvas(){
+    if (!stage || !canvas) return;
+    var w = stage.clientWidth;
+    if (!w) return;
+    var s = w / 1280;
+    canvas.style.transform = 'scale(' + s + ')';
+    // stage uses aspect-ratio 16/9; keep exact pixel height for older browsers
+    stage.style.height = (w * 9 / 16) + 'px';
+  }
+
+  function go(n, skipHash){
+    if (n < 0) n = 0;
+    if (n > total - 1) n = total - 1;
+    idx = n;
+    slides.forEach(function(s, i){ s.classList.toggle('active', i === idx); });
+    sideBtns.forEach(function(b, i){
+      b.classList.toggle('active', i === idx);
+      if (i === idx && b.scrollIntoView) {
+        try { b.scrollIntoView({block: 'nearest', inline: 'center', behavior: 'smooth'}); } catch(e) {}
+      }
+    });
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === total - 1;
+    slideLabel.textContent = slides[idx].getAttribute('data-title') || '';
+    pageCount.textContent = pad(idx + 1) + ' / ' + pad(total);
+    progressFill.style.width = (((idx + 1) / total) * 100) + '%';
+    if (!skipHash) {
+      try { history.replaceState(null, '', '#s' + (idx + 1)); } catch(e) {}
+    }
+    fitCanvas();
+  }
+
+  prevBtn.addEventListener('click', function(){ go(idx - 1); });
+  nextBtn.addEventListener('click', function(){ go(idx + 1); });
+
+  document.addEventListener('keydown', function(e){
+    if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(idx + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(idx - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(total - 1); }
+  });
+
+  var touchX = null, touchY = null;
+  stage.addEventListener('touchstart', function(e){
+    if (e.touches.length !== 1) return;
+    touchX = e.touches[0].clientX; touchY = e.touches[0].clientY;
+  }, {passive: true});
+  stage.addEventListener('touchend', function(e){
+    if (touchX === null || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    var dy = e.changedTouches[0].clientY - touchY;
+    if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      go(dx < 0 ? idx + 1 : idx - 1);
+    }
+    touchX = null; touchY = null;
+  }, {passive: true});
+
+  fullscreenBtn.addEventListener('click', function(){
+    if (!document.fullscreenElement) {
+      var p = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+      if (p && p.catch) p.catch(function(){});
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen();
+    }
+  });
+  document.addEventListener('fullscreenchange', function(){
+    var on = !!document.fullscreenElement;
+    document.body.classList.toggle('is-fullscreen', on);
+    fullscreenBtn.querySelector('span').textContent = on ? '退出全屏' : '全屏演示';
+    setTimeout(fitCanvas, 60);
+  });
+
+  window.addEventListener('resize', fitCanvas);
+  window.addEventListener('orientationchange', function(){ setTimeout(fitCanvas, 120); });
+
+  // deep link /#s3
+  var m = (location.hash || '').match(/^#s(\d+)$/);
+  if (m) {
+    var target = parseInt(m[1], 10) - 1;
+    if (!isNaN(target)) idx = Math.max(0, Math.min(total - 1, target));
+  }
+  go(idx, true);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCanvas);
+  // print: reveal all slides through CSS; reset transform after print
+  window.addEventListener('beforeprint', function(){ canvas.style.transform = 'none'; });
+  window.addEventListener('afterprint', function(){ fitCanvas(); });
+})();
+</script>
+</body>
+</html>
