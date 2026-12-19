@@ -4,6 +4,8 @@
 
 - 当前版本：v0.30.46
 - 页面入口：`index.html`（单文件、内联样式与脚本，无外部资源依赖）
+- 使用手册：`manual.html`（16 页 16:9 幻灯片式在线手册，支持目录跳转、键盘/触屏翻页、全屏演示与打印导出）
+  - `media/csmf-manual-v0.30.46.pdf`：同一内容的 16 页 PDF 版，供离线查看与下载
 - 下载地址：指向 `yanganwu/csmf-update` 仓库中的 Windows / Android 安装包
 - 入门视频：`media/` 目录，奔驰 E300L 时尚型原车 8 喇叭演示（v0.30.46 真实软件录屏 + 真车实拍，中文配音与字幕）
   - `e300l-beginner-horizontal.mp4`：横屏 16:9，约 1 分 26 秒
